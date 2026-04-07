@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: adminHead('Mã giảm giá')}"></head>
+<body>
+<nav th:replace="~{fragments/admin-layout :: sidebar}"></nav>
+<div class="main-content">
+    <div class="topbar">
+        <h5 style="margin:0;font-weight:800;color:var(--purple-dark)">Quản lý mã giảm giá</h5>
+        <a href="/admin/coupons/new" class="btn-pink"><i class="bi bi-plus"></i> Thêm mã</a>
+    </div>
+    <div th:if="${successMessage}" class="alert alert-success mb-3" th:text="${successMessage}"></div>
+    <div class="table-card">
+        <table class="table">
+            <thead><tr><th>Mã</th><th>Loại</th><th>Giá trị</th><th>Đơn tối thiểu</th><th>Đã dùng</th><th>Hạn</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${coupons}">
+                <td style="font-weight:800;color:var(--purple-dark)" th:text="${c.code}"></td>
+                <td th:text="${c.discountType}"></td>
+                <td th:text="${c.discountType.name() == 'PERCENT'} ? ${c.discountValue} + '%' : ${#numbers.formatInteger(c.discountValue,1,'COMMA')} + ' đ'"></td>
+                <td th:text="${#numbers.formatInteger(c.minOrderValue,1,'COMMA')} + ' đ'"></td>
+                <td th:text="${c.usedCount} + '/' + (${c.maxUses} ?: '∞')"></td>
+                <td th:text="${c.expiryDate != null ? #temporals.format(c.expiryDate,'dd/MM/yyyy') : 'Không giới hạn'}"></td>
+                <td>
+                    <span th:if="${c.active}"  style="background:#d1fae5;color:#065f46;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700">Đang hoạt động</span>
+                    <span th:if="${!c.active}" style="background:#fee2e2;color:#991b1b;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700">Vô hiệu</span>
+                </td>
+                <td style="white-space:nowrap">
+                    <a th:href="@{/admin/coupons/edit/{id}(id=${c.id})}"   class="btn-purple" style="margin-right:4px">Sửa</a>
+                    <a th:href="@{/admin/coupons/toggle/{id}(id=${c.id})}" class="btn-pink"   style="margin-right:4px" th:text="${c.active ? 'Tắt' : 'Bật'}"></a>
+                    <a th:href="@{/admin/coupons/delete/{id}(id=${c.id})}" class="btn-pink"
+                       onclick="return confirm('Xóa mã này?')" style="background:#dc2626">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

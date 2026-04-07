@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đặt hàng thành công')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5 text-center" style="max-width:560px">
+    <div style="background:#fff;border-radius:24px;padding:48px;box-shadow:0 8px 32px rgba(236,72,153,.12)">
+        <!-- Icon thành công -->
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--pink-dark),var(--purple-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 24px">
+            <i class="bi bi-check-lg" style="color:#fff;font-size:2.5rem"></i>
+        </div>
+
+        <h2 style="font-family:'Pacifico',cursive;color:var(--purple-dark);margin-bottom:8px">Đặt hàng thành công!</h2>
+        <p style="color:var(--muted);margin-bottom:24px">Cảm ơn bạn đã mua hàng tại BabyShop.<br>Chúng tôi sẽ xử lý đơn hàng của bạn sớm nhất!</p>
+
+        <div th:if="${orderId}" style="background:var(--lavender);border-radius:12px;padding:16px;margin-bottom:24px">
+            <p class="mb-1" style="color:var(--muted);font-size:.9rem">Mã đơn hàng</p>
+            <p style="font-weight:800;font-size:1.3rem;color:var(--purple-dark);margin:0"
+               th:text="'#' + ${orderId}"></p>
+            <p class="mt-1 mb-0" style="color:var(--pink-dark);font-weight:700"
+               th:text="${#numbers.formatInteger(totalAmount,1,'COMMA')} + ' đ'" th:if="${totalAmount}"></p>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="/" class="btn-outline-custom">Về trang chủ</a>
+            <a href="/category" class="btn-primary-custom">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

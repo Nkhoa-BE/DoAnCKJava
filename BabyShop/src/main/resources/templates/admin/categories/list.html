@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: adminHead('Danh mục')}"></head>
+<body>
+<nav th:replace="~{fragments/admin-layout :: sidebar}"></nav>
+<div class="main-content">
+    <div class="topbar">
+        <h5 style="margin:0;font-weight:800;color:var(--purple-dark)">Quản lý danh mục</h5>
+        <a href="/admin/categories/new" class="btn-pink"><i class="bi bi-plus"></i> Thêm danh mục</a>
+    </div>
+    <div th:if="${successMessage}" class="alert alert-success mb-3" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}"   class="alert alert-danger  mb-3" th:text="${errorMessage}"></div>
+    <div class="table-card">
+        <table class="table">
+            <thead><tr><th>#</th><th>Tên danh mục</th><th>Mô tả</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.id}"></td>
+                <td style="font-weight:700" th:text="${c.name}"></td>
+                <td th:text="${c.description}"></td>
+                <td>
+                    <a th:href="@{/admin/categories/edit/{id}(id=${c.id})}" class="btn-purple" style="margin-right:4px">Sửa</a>
+                    <a th:href="@{/admin/categories/delete/{id}(id=${c.id})}" class="btn-pink"
+                       onclick="return confirm('Xóa danh mục này?')">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

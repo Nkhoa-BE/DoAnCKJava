@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<!-- Hero -->
+<section style="background:linear-gradient(135deg,#fce4f3 0%,#ede9fe 100%);padding:60px 0;">
+    <div class="container text-center">
+        <p style="color:var(--pink-dark);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.9rem">Bộ sưu tập mới nhất</p>
+        <h1 style="font-family:'Pacifico',cursive;color:var(--purple-dark);font-size:3rem;line-height:1.2">
+            Thời trang bé yêu<br>dễ thương mỗi ngày
+        </h1>
+        <p style="color:var(--muted);max-width:480px;margin:16px auto;">Quần áo chất lượng cao, thiết kế xinh xắn cho bé từ 0–9 tuổi.</p>
+        <div class="d-flex gap-3 justify-content-center mt-4">
+            <a href="/category" class="btn-primary-custom">Mua ngay</a>
+            <a href="/search" class="btn-outline-custom">Tìm kiếm</a>
+        </div>
+    </div>
+</section>
+
+<!-- Danh mục nhanh -->
+<section class="container mt-5">
+    <h2 class="section-title text-center">Danh mục</h2>
+    <div class="row g-3 justify-content-center">
+        <div th:each="cat : ${categories}" class="col-6 col-md-3">
+            <a th:href="@{/category/{id}(id=${cat.id})}" class="text-decoration-none">
+                <div style="background:linear-gradient(135deg,#fce4f3,#ede9fe);border-radius:16px;padding:24px;text-align:center;transition:transform .2s;"
+                     onmouseover="this.style.transform='translateY(-4px)'"
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <i class="bi bi-bag-heart" style="font-size:2rem;color:var(--pink-dark)"></i>
+                    <p class="mt-2 mb-0 fw-700" style="color:var(--text);font-weight:700" th:text="${cat.name}">Áo</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Sản phẩm nổi bật -->
+<section class="container mt-5">
+    <h2 class="section-title text-center">Sản phẩm nổi bật</h2>
+    <div class="row g-4">
+        <div th:each="p,i : ${newProducts}" th:if="${i.index < 8}" class="col-6 col-md-3">
+            <a th:href="@{/product/{id}(id=${p.id})}" class="text-decoration-none">
+                <div class="product-card">
+                    <img th:src="${p.imageUrl}" th:alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'"/>
+                    <div class="card-body">
+                        <p class="mb-1 fw-600" style="font-size:.95rem;color:var(--text)" th:text="${p.name}">Tên sản phẩm</p>
+                        <p class="price mb-1" th:text="${#numbers.formatInteger(p.price,1,'COMMA')} + ' đ'">299,000 đ</p>
+                        <small style="color:var(--muted)" th:text="${p.category != null ? p.category.name : ''}">Áo</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="/category" class="btn-primary-custom">Xem tất cả sản phẩm</a>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

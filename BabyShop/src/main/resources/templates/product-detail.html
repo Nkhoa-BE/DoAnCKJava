@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" style="color:var(--pink-dark)">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="/category" style="color:var(--pink-dark)">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" th:text="${product.name}">Sản phẩm</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Ảnh sản phẩm -->
+        <div class="col-md-5">
+            <div style="border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(236,72,153,.15)">
+                <img th:src="${product.imageUrl}" th:alt="${product.name}"
+                     style="width:100%;height:420px;object-fit:contain;background:#fdf4fb;"
+                     onerror="this.src='https://via.placeholder.com/500x500?text=No+Image'"/>
+            </div>
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="col-md-7">
+            <span style="background:var(--lavender);color:var(--purple-dark);border-radius:8px;padding:3px 12px;font-size:.85rem;font-weight:700"
+                  th:text="${product.category != null ? product.category.name : ''}">Áo</span>
+            <h1 style="font-weight:800;color:var(--text);margin-top:12px;font-size:1.8rem" th:text="${product.name}">Tên sản phẩm</h1>
+
+            <div class="d-flex align-items-center gap-3 my-3">
+                <span style="font-size:1.8rem;font-weight:800;color:var(--pink-dark)"
+                      th:text="${#numbers.formatInteger(product.price,1,'COMMA')} + ' đ'">299,000 đ</span>
+                <span th:if="${product.salePrice != null}"
+                      style="font-size:1.1rem;text-decoration:line-through;color:var(--muted)"
+                      th:text="${#numbers.formatInteger(product.salePrice,1,'COMMA')} + ' đ'"></span>
+            </div>
+
+            <p style="color:var(--muted);line-height:1.7" th:text="${product.description}">Mô tả sản phẩm</p>
+
+            <!-- Giới tính -->
+            <p style="font-weight:700;margin-bottom:6px">Giới tính:
+                <span style="color:var(--pink-dark)" th:text="${product.gender}">UNISEX</span>
+            </p>
+
+            <!-- Còn hàng -->
+            <p style="font-weight:700;margin-bottom:16px">Tình trạng:
+                <span th:if="${product.stockQuantity > 0}" style="color:#059669">Còn hàng (<span th:text="${product.stockQuantity}">50</span>)</span>
+                <span th:if="${product.stockQuantity <= 0}" style="color:#dc2626">Hết hàng</span>
+            </p>
+
+            <!-- Form thêm giỏ hàng -->
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}"/>
+
+                <!-- Chọn size -->
+                <div class="mb-3">
+                    <label style="font-weight:700;margin-bottom:8px;display:block">Chọn size:</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <div th:each="s : ${#strings.arraySplit(product.size,',')}" class="form-check">
+                            <input class="form-check-input" type="radio" name="size" th:value="${s}" th:id="${s}"/>
+                            <label class="form-check-label" th:for="${s}"
+                                   style="border:2px solid var(--pink);border-radius:8px;padding:4px 14px;cursor:pointer;font-weight:600"
+                                   th:text="${s}">2-3Y</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Số lượng -->
+                <div class="mb-3 d-flex align-items-center gap-3">
+                    <label style="font-weight:700">Số lượng:</label>
+                    <input type="number" name="quantity" value="1" min="1" th:max="${product.stockQuantity}"
+                           style="width:80px;border:2px solid var(--pink);border-radius:10px;padding:4px 10px;text-align:center"/>
+                </div>
+
+                <div th:if="${cartError}" class="alert alert-danger" th:text="${cartError}"></div>
+                <div th:if="${cartMessage}" class="alert alert-success" th:text="${cartMessage}"></div>
+
+                <button type="submit" class="btn-primary-custom" th:disabled="${product.stockQuantity <= 0}">
+                    <i class="bi bi-bag-plus"></i> Thêm vào giỏ hàng
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sản phẩm liên quan -->
+    <div class="mt-5" th:if="${!related.empty}">
+        <h4 class="section-title">Sản phẩm liên quan</h4>
+        <div class="row g-3">
+            <div th:each="r : ${related}" class="col-6 col-md-3">
+                <a th:href="@{/product/{id}(id=${r.id})}" class="text-decoration-none">
+                    <div class="product-card">
+                        <img th:src="${r.imageUrl}" th:alt="${r.name}" onerror="this.src='https://via.placeholder.com/400x300'"/>
+                        <div class="card-body">
+                            <p class="mb-1" style="font-size:.9rem;color:var(--text);font-weight:600" th:text="${r.name}">Tên</p>
+                            <p class="price mb-0" th:text="${#numbers.formatInteger(r.price,1,'COMMA')} + ' đ'">299,000 đ</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

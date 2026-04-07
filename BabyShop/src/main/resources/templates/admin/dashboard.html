@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: adminHead('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/admin-layout :: sidebar}"></nav>
+<div class="main-content">
+    <div class="topbar">
+        <h5 style="margin:0;font-weight:800;color:var(--purple-dark)">Dashboard</h5>
+        <small style="color:var(--muted)" th:text="${#temporals.format(#temporals.createNow(),'dd/MM/yyyy')}">01/01/2026</small>
+    </div>
+
+    <!-- Thống kê tổng quan -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p style="color:var(--muted);font-size:.85rem;margin-bottom:4px">Sản phẩm</p>
+                        <h3 style="font-weight:800;color:var(--text)" th:text="${totalProducts}">0</h3>
+                    </div>
+                    <div class="icon" style="background:#fce4f3"><i class="bi bi-box-seam" style="color:var(--pink-dark)"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p style="color:var(--muted);font-size:.85rem;margin-bottom:4px">Người dùng</p>
+                        <h3 style="font-weight:800;color:var(--text)" th:text="${totalUsers}">0</h3>
+                    </div>
+                    <div class="icon" style="background:var(--lavender)"><i class="bi bi-people" style="color:var(--purple-dark)"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p style="color:var(--muted);font-size:.85rem;margin-bottom:4px">Đơn chờ</p>
+                        <h3 style="font-weight:800;color:var(--text)" th:text="${totalPending}">0</h3>
+                    </div>
+                    <div class="icon" style="background:#fef9c3"><i class="bi bi-clock" style="color:#ca8a04"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p style="color:var(--muted);font-size:.85rem;margin-bottom:4px">Hoàn thành</p>
+                        <h3 style="font-weight:800;color:var(--text)" th:text="${totalCompleted}">0</h3>
+                    </div>
+                    <div class="icon" style="background:#d1fae5"><i class="bi bi-check-circle" style="color:#059669"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doanh thu -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <p style="color:var(--muted);font-size:.85rem">Hôm nay</p>
+                <h4 style="font-weight:800;color:var(--pink-dark)"
+                    th:text="${#numbers.formatInteger(revenueToday,1,'COMMA')} + ' đ'">0 đ</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <p style="color:var(--muted);font-size:.85rem">Tháng này</p>
+                <h4 style="font-weight:800;color:var(--purple-dark)"
+                    th:text="${#numbers.formatInteger(revenueThisMonth,1,'COMMA')} + ' đ'">0 đ</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <p style="color:var(--muted);font-size:.85rem">Năm nay</p>
+                <h4 style="font-weight:800;color:var(--text)"
+                    th:text="${#numbers.formatInteger(revenueThisYear,1,'COMMA')} + ' đ'">0 đ</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Đơn hàng mới nhất -->
+    <div class="table-card">
+        <div style="padding:16px 20px;border-bottom:1px solid #f3f0ff;display:flex;justify-content:space-between;align-items:center">
+            <h6 style="font-weight:800;color:var(--purple-dark);margin:0">Đơn hàng gần nhất</h6>
+            <a href="/admin/orders" style="color:var(--pink-dark);font-weight:700;font-size:.9rem">Xem tất cả</a>
+        </div>
+        <table class="table">
+            <thead><tr>
+                <th>#</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày</th><th></th>
+            </tr></thead>
+            <tbody>
+            <tr th:each="o : ${recentOrders}">
+                <td th:text="'#' + ${o.id}"></td>
+                <td th:text="${o.user != null ? o.user.fullName : 'Khách'}"></td>
+                <td style="color:var(--pink-dark);font-weight:700"
+                    th:text="${#numbers.formatInteger(o.totalAmount,1,'COMMA')} + ' đ'"></td>
+                <td>
+                    <span class="badge-status"
+                          th:classappend="${o.status.name() == 'COMPLETED'} ? 'bg-success text-white' :
+                                          (${o.status.name() == 'PENDING'}   ? 'bg-warning text-dark'  :
+                                          (${o.status.name() == 'CANCELLED'} ? 'bg-danger text-white'  : 'bg-info text-white'))"
+                          th:text="${o.status}"></span>
+                </td>
+                <td th:text="${#temporals.format(o.createdAt,'dd/MM/yyyy')}"></td>
+                <td><a th:href="@{/admin/orders/{id}(id=${o.id})}" class="btn-pink">Chi tiết</a></td>
+            </tr>
+            <tr th:if="${recentOrders.empty}">
+                <td colspan="6" class="text-center" style="color:var(--muted);padding:24px">Chưa có đơn hàng</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

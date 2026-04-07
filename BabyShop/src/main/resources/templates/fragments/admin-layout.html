@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="adminHead(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title} + ' | Admin BabyShop'">Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+        :root {
+            --pink:#f9a8d4; --pink-dark:#ec4899;
+            --purple:#c084fc; --purple-dark:#9333ea;
+            --lavender:#ede9fe; --text:#3b1a4a; --muted:#9c7aaa;
+        }
+        * { font-family:'Nunito',sans-serif; }
+        body { background:#f8f4ff; }
+        .sidebar {
+            width:240px; min-height:100vh;
+            background:linear-gradient(180deg,#4a1060 0%,#7c3aed 100%);
+            position:fixed; top:0; left:0; z-index:100;
+            padding:24px 0;
+        }
+        .sidebar-brand {
+            font-family:'Pacifico',cursive;
+            color:#fff; font-size:1.4rem;
+            padding:0 20px 20px;
+            border-bottom:1px solid rgba(255,255,255,.15);
+            display:block; text-decoration:none;
+        }
+        .sidebar-link {
+            display:flex; align-items:center; gap:10px;
+            padding:11px 20px; color:rgba(255,255,255,.75);
+            text-decoration:none; font-weight:600;
+            transition:all .2s; border-left:3px solid transparent;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background:rgba(255,255,255,.12);
+            color:#fff;
+            border-left-color:var(--pink);
+        }
+        .sidebar-link i { font-size:1.1rem; }
+        .main-content { margin-left:240px; padding:28px; }
+        .topbar {
+            background:#fff; border-radius:14px;
+            padding:14px 20px; margin-bottom:24px;
+            box-shadow:0 2px 12px rgba(147,51,234,.08);
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .stat-card {
+            background:#fff; border-radius:16px;
+            padding:20px; box-shadow:0 4px 16px rgba(147,51,234,.08);
+        }
+        .stat-card .icon {
+            width:48px; height:48px; border-radius:12px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.4rem;
+        }
+        .table-card {
+            background:#fff; border-radius:16px;
+            box-shadow:0 4px 16px rgba(147,51,234,.08);
+            overflow:hidden;
+        }
+        .table-card .table { margin-bottom:0; }
+        .table-card .table thead th {
+            background:var(--lavender);
+            color:var(--purple-dark); font-weight:700;
+            border:none; padding:12px 16px;
+        }
+        .table-card .table tbody td { padding:12px 16px; vertical-align:middle; border-color:#f3f0ff; }
+        .btn-pink { background:var(--pink-dark);color:#fff;border:none;border-radius:8px;padding:5px 14px;font-weight:600; }
+        .btn-pink:hover { background:var(--purple-dark);color:#fff; }
+        .btn-purple { background:var(--purple-dark);color:#fff;border:none;border-radius:8px;padding:5px 14px;font-weight:600; }
+        .badge-status { border-radius:20px;padding:3px 12px;font-size:.78rem;font-weight:700; }
+        .alert-success { background:#d1fae5;border-color:#6ee7b7;color:#065f46;border-radius:12px; }
+        .alert-danger  { background:#fee2e2;border-color:#fca5a5;color:#991b1b;border-radius:12px; }
+    </style>
+</head>
+
+<!-- SIDEBAR -->
+<nav th:fragment="sidebar" class="sidebar">
+    <a class="sidebar-brand" href="/admin/dashboard">BabyShop Admin</a>
+    <div style="padding:12px 0">
+        <a href="/admin/dashboard" class="sidebar-link"><i class="bi bi-grid"></i> Dashboard</a>
+        <a href="/admin/products"  class="sidebar-link"><i class="bi bi-box-seam"></i> Sản phẩm</a>
+        <a href="/admin/categories"class="sidebar-link"><i class="bi bi-tags"></i> Danh mục</a>
+        <a href="/admin/orders"    class="sidebar-link"><i class="bi bi-receipt"></i> Đơn hàng</a>
+        <a href="/admin/users"     class="sidebar-link"><i class="bi bi-people"></i> Người dùng</a>
+        <a href="/admin/coupons"   class="sidebar-link"><i class="bi bi-ticket-perforated"></i> Mã giảm giá</a>
+        <div style="border-top:1px solid rgba(255,255,255,.15);margin:12px 0"></div>
+        <a href="/"      class="sidebar-link"><i class="bi bi-house"></i> Về trang chủ</a>
+        <a href="/logout"class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a>
+    </div>
+</nav>
+</html>
